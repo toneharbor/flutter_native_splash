@@ -1,0 +1,22 @@
+PODS:
+  - flutter_native_splash (2.4.7):
+    - FlutterMacOS
+  - FlutterMacOS (1.0.0)
+
+DEPENDENCIES:
+  - flutter_native_splash (from `Flutter/ephemeral/.symlinks/plugins/flutter_native_splash/macos`)
+  - FlutterMacOS (from `Flutter/ephemeral`)
+
+EXTERNAL SOURCES:
+  flutter_native_splash:
+    :path: Flutter/ephemeral/.symlinks/plugins/flutter_native_splash/macos
+  FlutterMacOS:
+    :path: Flutter/ephemeral
+
+SPEC CHECKSUMS:
+  flutter_native_splash: 9f095b07b279b8a0c3604af4d71d9c88f95f8761
+  FlutterMacOS: d0db08ddef1a9af05a5ec4b724367152bb0500b1
+
+PODFILE CHECKSUM: 54d867c82ac51cbd61b565781b9fada492027009
+
+COCOAPODS: 1.16.2
