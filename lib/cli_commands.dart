@@ -131,6 +131,10 @@ void _createSplashByConfig(Map<String, dynamic> config) {
       (config[_Parameter.windowWidth] as num?)?.toDouble();
   final double? windowHeight =
       (config[_Parameter.windowHeight] as num?)?.toDouble();
+  final double? windowMinimumWidth =
+      (config[_Parameter.windowMinimumWidth] as num?)?.toDouble();
+  final double? windowMinimumHeight =
+      (config[_Parameter.windowMinimumHeight] as num?)?.toDouble();
   final bool? windowButtonVisibility =
       config[_Parameter.windowButtonVisibility] as bool?;
   final bool? skipTaskbar = config[_Parameter.skipTaskbar] as bool?;
@@ -244,6 +248,8 @@ void _createSplashByConfig(Map<String, dynamic> config) {
         fullscreen: fullscreen,
         windowWidth: windowWidth,
         windowHeight: windowHeight,
+        windowMinimumWidth: windowMinimumWidth,
+        windowMinimumHeight: windowMinimumHeight,
         windowButtonVisibility: windowButtonVisibility,
         skipTaskbar: skipTaskbar,
         hideTitlebar: hideTitlebar,

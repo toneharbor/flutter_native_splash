@@ -176,6 +176,20 @@ public class FlutterNativeSplashPlugin: NSObject, FlutterPlugin {
         window.isOpaque = false
         window.hasShadow = true
         
+        var minWidth: CGFloat?
+        var minHeight: CGFloat?
+        
+        if let windowMinWidth = Bundle.main.infoDictionary?["NSWindowMinWidth"] as? Double {
+            minWidth = windowMinWidth
+        }
+        if let windowMinHeight = Bundle.main.infoDictionary?["NSWindowMinHeight"] as? Double {
+            minHeight = windowMinHeight
+        }
+        
+        if minWidth != nil || minHeight != nil {
+            window.minSize = NSSize(width: minWidth ?? 0, height: minHeight ?? 0)
+        }
+        
         if let titleBarView = window.standardWindowButton(.closeButton)?.superview?.superview {
             titleBarView.isHidden = false
         }

@@ -11,6 +11,8 @@ void _createMacOSSplash({
   required bool fullscreen,
   required double? windowWidth,
   required double? windowHeight,
+  required double? windowMinimumWidth,
+  required double? windowMinimumHeight,
   required bool? windowButtonVisibility,
   required bool? skipTaskbar,
   bool? hideTitlebar,
@@ -31,6 +33,8 @@ void _createMacOSSplash({
     fullscreen: fullscreen,
     windowWidth: windowWidth,
     windowHeight: windowHeight,
+    windowMinimumWidth: windowMinimumWidth,
+    windowMinimumHeight: windowMinimumHeight,
     windowButtonVisibility: windowButtonVisibility,
     skipTaskbar: skipTaskbar,
     hideTitlebar: hideTitlebar,
@@ -143,6 +147,8 @@ void _updateMacOSInfoPlist({
   required bool fullscreen,
   required double? windowWidth,
   required double? windowHeight,
+  required double? windowMinimumWidth,
+  required double? windowMinimumHeight,
   required bool? windowButtonVisibility,
   required bool? skipTaskbar,
   bool? hideTitlebar,
@@ -169,6 +175,8 @@ void _updateMacOSInfoPlist({
     fullscreen: fullscreen,
     windowWidth: windowWidth,
     windowHeight: windowHeight,
+    windowMinimumWidth: windowMinimumWidth,
+    windowMinimumHeight: windowMinimumHeight,
     windowButtonVisibility: windowButtonVisibility,
     skipTaskbar: skipTaskbar,
     hideTitlebar: hideTitlebar,
@@ -188,6 +196,8 @@ void _updateMacOSInfoPlistFile({
   required bool fullscreen,
   required double? windowWidth,
   required double? windowHeight,
+  required double? windowMinimumWidth,
+  required double? windowMinimumHeight,
   required bool? windowButtonVisibility,
   required bool? skipTaskbar,
   bool? hideTitlebar,
@@ -318,6 +328,84 @@ void _updateMacOSInfoPlistFile({
           .firstWhere((element) => element.nodeType == XmlNodeType.ELEMENT);
       nSWindowHeightValue.replace(
           XmlElement(XmlName('real'))..innerText = windowHeight.toString());
+    }
+  }
+
+  if (windowMinimumWidth != null) {
+    elementFound = true;
+    final nSWindowMinWidth = dict.children.whereType<XmlElement>().firstWhere(
+      (element) {
+        return element.innerText == 'NSWindowMinWidth';
+      },
+      orElse: () {
+        final keyBuilder = XmlBuilder();
+        keyBuilder.element(
+          'key',
+          nest: () {
+            keyBuilder.text('NSWindowMinWidth');
+          },
+        );
+        dict.children.add(keyBuilder.buildFragment());
+
+        final valueBuilder = XmlBuilder();
+        valueBuilder.element(
+          'real',
+          nest: () {
+            valueBuilder.text(windowMinimumWidth.toString());
+          },
+        );
+        dict.children.add(valueBuilder.buildFragment());
+
+        elementFound = false;
+        return XmlElement(XmlName(''));
+      },
+    );
+
+    if (elementFound) {
+      final index = dict.children.indexOf(nSWindowMinWidth);
+      final nSWindowMinWidthValue = dict.children[index + 1].following
+          .firstWhere((element) => element.nodeType == XmlNodeType.ELEMENT);
+      nSWindowMinWidthValue.replace(XmlElement(XmlName('real'))
+        ..innerText = windowMinimumWidth.toString());
+    }
+  }
+
+  if (windowMinimumHeight != null) {
+    elementFound = true;
+    final nSWindowMinHeight = dict.children.whereType<XmlElement>().firstWhere(
+      (element) {
+        return element.innerText == 'NSWindowMinHeight';
+      },
+      orElse: () {
+        final keyBuilder = XmlBuilder();
+        keyBuilder.element(
+          'key',
+          nest: () {
+            keyBuilder.text('NSWindowMinHeight');
+          },
+        );
+        dict.children.add(keyBuilder.buildFragment());
+
+        final valueBuilder = XmlBuilder();
+        valueBuilder.element(
+          'real',
+          nest: () {
+            valueBuilder.text(windowMinimumHeight.toString());
+          },
+        );
+        dict.children.add(valueBuilder.buildFragment());
+
+        elementFound = false;
+        return XmlElement(XmlName(''));
+      },
+    );
+
+    if (elementFound) {
+      final index = dict.children.indexOf(nSWindowMinHeight);
+      final nSWindowMinHeightValue = dict.children[index + 1].following
+          .firstWhere((element) => element.nodeType == XmlNodeType.ELEMENT);
+      nSWindowMinHeightValue.replace(XmlElement(XmlName('real'))
+        ..innerText = windowMinimumHeight.toString());
     }
   }
 
