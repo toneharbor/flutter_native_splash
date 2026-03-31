@@ -61,7 +61,7 @@ class FlutterNativeSplash {
           );
         }
       });
-    } else if (Platform.isMacOS) {
+    } else if (Platform.isMacOS || Platform.isIOS) {
       try {
         _channel.invokeMethod('remove');
       } catch (e) {

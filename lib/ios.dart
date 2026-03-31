@@ -65,6 +65,10 @@ void _createiOSSplash({
   required bool fullscreen,
   required String? backgroundImage,
   required String? darkBackgroundImage,
+  String? animationType,
+  String? animationColor,
+  String? text,
+  String? textColor,
 }) {
   if (imagePath != null) {
     _applyImageiOS(imagePath: imagePath, list: _iOSSplashImages);
@@ -166,7 +170,16 @@ void _createiOSSplash({
         : _iOSLaunchBackgroundJson,
   );
 
-  _applyInfoPList(plistFiles: plistFiles, fullscreen: fullscreen);
+  _applyInfoPList(
+    plistFiles: plistFiles,
+    fullscreen: fullscreen,
+    animationType: animationType,
+    animationColor: animationColor,
+    text: text,
+    textColor: textColor,
+    backgroundColor: color,
+    darkBackgroundColor: darkColor,
+  );
 }
 
 /// Create splash screen images for original size, @2x and @3x
@@ -467,7 +480,16 @@ void _createBackground({
 }
 
 /// Update Info.plist for status bar behaviour (hidden/visible)
-void _applyInfoPList({List<String>? plistFiles, required bool fullscreen}) {
+void _applyInfoPList({
+  List<String>? plistFiles,
+  required bool fullscreen,
+  String? animationType,
+  String? animationColor,
+  String? text,
+  String? textColor,
+  String? backgroundColor,
+  String? darkBackgroundColor,
+}) {
   List<String>? plistFilesValue = plistFiles;
   if (plistFilesValue == null) {
     plistFilesValue = [];
@@ -485,7 +507,16 @@ void _applyInfoPList({List<String>? plistFiles, required bool fullscreen}) {
     }
 
     print('[iOS] Updating $plistFile for status bar hidden/visible');
-    _updateInfoPlistFile(plistFile: plistFile, fullscreen: fullscreen);
+    _updateInfoPlistFile(
+      plistFile: plistFile,
+      fullscreen: fullscreen,
+      animationType: animationType,
+      animationColor: animationColor,
+      text: text,
+      textColor: textColor,
+      backgroundColor: backgroundColor,
+      darkBackgroundColor: darkBackgroundColor,
+    );
   }
 }
 
@@ -493,6 +524,12 @@ void _applyInfoPList({List<String>? plistFiles, required bool fullscreen}) {
 void _updateInfoPlistFile({
   required String plistFile,
   required bool fullscreen,
+  String? animationType,
+  String? animationColor,
+  String? text,
+  String? textColor,
+  String? backgroundColor,
+  String? darkBackgroundColor,
 }) {
   // Load the data
   final file = File(plistFile);
@@ -563,7 +600,65 @@ void _updateInfoPlistFile({
     }
   }
 
+  // Add animation configuration to Info.plist
+  if (animationType != null) {
+    _addOrUpdatePlistKey(dict, 'NSAnimationType', animationType);
+  }
+  if (animationColor != null) {
+    _addOrUpdatePlistKey(dict, 'NSAnimationColor', animationColor);
+  }
+  if (backgroundColor != null) {
+    _addOrUpdatePlistKey(dict, 'NSBackgroundColor', backgroundColor);
+  }
+  if (darkBackgroundColor != null) {
+    _addOrUpdatePlistKey(dict, 'NSDarkBackgroundColor', darkBackgroundColor);
+  }
+  if (text != null) {
+    _addOrUpdatePlistKey(dict, 'NSText', text);
+  }
+  if (textColor != null) {
+    _addOrUpdatePlistKey(dict, 'NSTextColor', textColor);
+  }
+
   file.writeAsStringSync(
     '${xmlDocument.toXmlString(pretty: true, indent: '	')}\n',
   );
+}
+
+void _addOrUpdatePlistKey(XmlElement dict, String key, String value) {
+  var elementFound = true;
+  final existingKey = dict.children.whereType<XmlElement>().firstWhere(
+    (element) {
+      return element.innerText == key;
+    },
+    orElse: () {
+      final keyBuilder = XmlBuilder();
+      keyBuilder.element(
+        'key',
+        nest: () {
+          keyBuilder.text(key);
+        },
+      );
+      dict.children.add(keyBuilder.buildFragment());
+
+      final valueBuilder = XmlBuilder();
+      valueBuilder.element(
+        'string',
+        nest: () {
+          valueBuilder.text(value);
+        },
+      );
+      dict.children.add(valueBuilder.buildFragment());
+
+      elementFound = false;
+      return XmlElement(XmlName(''));
+    },
+  );
+
+  if (elementFound) {
+    final index = dict.children.indexOf(existingKey);
+    final existingValue = dict.children[index + 1].following
+        .firstWhere((element) => element.nodeType == XmlNodeType.ELEMENT);
+    existingValue.replace(XmlElement(XmlName('string'))..innerText = value);
+  }
 }

@@ -224,6 +224,10 @@ void _createSplashByConfig(Map<String, dynamic> config) {
         iosContentMode: iosContentMode,
         iosBrandingContentMode: brandingGravity,
         fullscreen: fullscreen,
+        animationType: animationType,
+        animationColor: animationColor,
+        text: text,
+        textColor: textColor,
       );
     } else {
       print('iOS folder not found, skipping iOS splash update...');
